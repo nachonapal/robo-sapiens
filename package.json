@@ -7,7 +7,7 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "dev": "fuser -k ${PORT:-3001}/tcp 2>/dev/null; ts-node -r dotenv/config orchestrator/server.ts",
+    "dev": "kill $(lsof -ti :${PORT:-3001}) 2>/dev/null; ts-node -r dotenv/config orchestrator/server.ts",
     "build": "tsc",
     "start": "node -r dotenv/config dist/orchestrator/server.js",
     "db:migrate": "ts-node -r dotenv/config scripts/migrate.ts",
