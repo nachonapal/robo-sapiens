@@ -79,13 +79,21 @@ IMPORTANT: Think deeply about the product idea. Consider what the user really wa
     });
 
     try {
+      // Check for trend validation artifact
+      const trendArtifact = context.artifacts.find(
+        (a) => a.type === ArtifactType.TREND_VALIDATION
+      );
+      const trendContext = trendArtifact
+        ? `\n\n## Real-Time Trend Validation Data\nThe Trend Search Agent has already validated this idea against current market signals:\n\n${trendArtifact.content}\n\nUse this data to strengthen your PRD with real market evidence. Reference specific trends and signals where relevant.`
+        : "";
+
       // Step 1: Market research and ideation
       const researchPrompt = `
 Here is the product idea to analyze:
 
 "${context.product.idea}"
 
-${context.product.metadata.additionalContext ? `Additional context from the founder: ${context.product.metadata.additionalContext}` : ""}
+${context.product.metadata.additionalContext ? `Additional context from the founder: ${context.product.metadata.additionalContext}` : ""}${trendContext}
 
 Please analyze this idea and produce a comprehensive PRD. Think about:
 1. Who are the real users and what pain do they have?

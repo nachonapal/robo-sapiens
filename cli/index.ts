@@ -286,6 +286,151 @@ program
     }
   });
 
+// TRENDS — Standalone trend discovery
+program
+  .command("trends")
+  .description("Discover market trends and project ideas")
+  .requiredOption("-d, --domain <domain>", "Domain to explore (e.g., 'developer tools', 'fintech')")
+  .option("-p, --platforms <platforms>", "Comma-separated platforms (reddit,twitter,hackernews,producthunt,web)", "reddit,twitter,hackernews,producthunt,web")
+  .option("-m, --max <n>", "Max proposals to generate", "5")
+  .action(async (options) => {
+    console.log(chalk.bold("\n🔍 TREND DISCOVERY\n"));
+    console.log(`Domain: ${chalk.cyan(options.domain)}`);
+    console.log(`Platforms: ${chalk.gray(options.platforms)}\n`);
+
+    const spinner = ora("Searching for trends (this may take a minute)...").start();
+
+    try {
+      const report = await api("/trends/discover", "POST", {
+        domain: options.domain,
+        platforms: options.platforms.split(","),
+        maxProposals: parseInt(options.max),
+      });
+
+      spinner.succeed(chalk.green(`Found ${report.totalSignals} signals across ${report.clusters.length} trend clusters\n`));
+
+      // Display clusters
+      console.log(chalk.bold("📊 Trend Clusters:\n"));
+      for (const cluster of report.clusters) {
+        const strength = cluster.strength === "strong" ? chalk.green("STRONG")
+          : cluster.strength === "moderate" ? chalk.yellow("MODERATE")
+          : chalk.gray("EMERGING");
+        console.log(`  ${strength} ${chalk.bold(cluster.name)}`);
+        console.log(`  ${chalk.gray(cluster.description)}`);
+        console.log(`  Signals: ${cluster.signals.length} | Opportunity: ${cluster.businessOpportunity}\n`);
+      }
+
+      // Display proposals
+      if (report.proposals.length > 0) {
+        console.log(chalk.bold("\n💡 Project Proposals:\n"));
+
+        const table = new Table({
+          head: ["#", "Title", "Demand", "Target Audience"].map((h) => chalk.bold(h)),
+          colWidths: [4, 35, 10, 35],
+        });
+
+        report.proposals.forEach((p: { title: string; estimatedDemand: string; targetAudience: string; description: string }, i: number) => {
+          table.push([
+            String(i + 1),
+            p.title,
+            p.estimatedDemand === "high" ? chalk.green(p.estimatedDemand) : p.estimatedDemand,
+            p.targetAudience,
+          ]);
+        });
+
+        console.log(table.toString());
+
+        // Ask if user wants to submit a proposal
+        const { submitIdx } = await inquirer.prompt([
+          {
+            type: "input",
+            name: "submitIdx",
+            message: "Enter proposal # to submit to factory (or press Enter to skip):",
+          },
+        ]);
+
+        if (submitIdx && parseInt(submitIdx) > 0) {
+          const idx = parseInt(submitIdx) - 1;
+          const proposal = report.proposals[idx];
+          if (proposal) {
+            const submitSpinner = ora("Submitting to factory...").start();
+            const product = await api("/trends/submit", "POST", proposal);
+            submitSpinner.succeed(chalk.green(`Product created! ID: ${product.id}`));
+            console.log(chalk.cyan(`\n  factory watch ${product.id}\n`));
+          }
+        }
+      }
+    } catch (err) {
+      spinner.fail(chalk.red(`Failed: ${String(err)}`));
+      process.exit(1);
+    }
+  });
+
+// VALIDATE — Validate an idea against trends
+program
+  .command("validate")
+  .description("Validate a product idea against market trends")
+  .requiredOption("-i, --idea <idea>", "The product idea to validate")
+  .action(async (options) => {
+    console.log(chalk.bold("\n🔬 IDEA VALIDATION\n"));
+    console.log(`Idea: ${chalk.cyan(options.idea)}\n`);
+
+    const spinner = ora("Validating against market trends (this may take a minute)...").start();
+
+    try {
+      const validation = await api("/trends/validate", "POST", {
+        idea: options.idea,
+      });
+
+      const verdictColors: Record<string, (s: string) => string> = {
+        strong_match: chalk.bold.green,
+        partial_match: chalk.yellow,
+        weak_match: chalk.yellow,
+        no_match: chalk.bold.red,
+      };
+
+      const verdictLabel = validation.verdict.replace(/_/g, " ").toUpperCase();
+      const colorFn = verdictColors[validation.verdict] ?? chalk.white;
+
+      spinner.succeed("Validation complete\n");
+
+      console.log(`Verdict: ${colorFn(verdictLabel)}`);
+      console.log(`Confidence: ${validation.confidenceScore}/100\n`);
+      console.log(chalk.bold("Summary:"));
+      console.log(`${validation.summary}\n`);
+
+      if (validation.supportingTrends.length > 0) {
+        console.log(chalk.bold.green("Supporting Trends:"));
+        for (const t of validation.supportingTrends) {
+          console.log(`  ✅ ${t.name} (${t.strength}) — ${t.signals.length} signals`);
+        }
+        console.log();
+      }
+
+      if (validation.opposingSignals.length > 0) {
+        console.log(chalk.bold.red("Opposing Signals:"));
+        for (const s of validation.opposingSignals) {
+          console.log(`  ❌ ${s.title}`);
+        }
+        console.log();
+      }
+
+      if (validation.suggestedPivots.length > 0) {
+        console.log(chalk.bold("Suggested Pivots:"));
+        for (const p of validation.suggestedPivots) {
+          console.log(`  → ${p}`);
+        }
+        console.log();
+      }
+
+      console.log(chalk.bold("Market Context:"));
+      console.log(`${validation.marketContext}\n`);
+    } catch (err) {
+      spinner.fail(chalk.red(`Failed: ${String(err)}`));
+      process.exit(1);
+    }
+  });
+
 // WATCH — Real-time pipeline monitor
 program
   .command("watch <productId>")

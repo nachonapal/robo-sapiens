@@ -25,7 +25,7 @@ import { generateSlug, generateId } from "../shared/utils/helpers";
 
 // ─── Phase → Agents mapping ──────────────────────────────────
 const PHASE_PIPELINE: Record<FactoryPhase, AgentRole[]> = {
-  [FactoryPhase.DISCOVERY]: [AgentRole.VISIONARY],
+  [FactoryPhase.DISCOVERY]: [AgentRole.TREND_SEARCH, AgentRole.VISIONARY],
   [FactoryPhase.PLANNING]: [AgentRole.PRODUCT],
   [FactoryPhase.ARCHITECTURE]: [AgentRole.ARCHITECT],
   [FactoryPhase.BUILD]: [

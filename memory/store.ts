@@ -20,6 +20,7 @@ import {
   AgentLog,
   FactoryPhase,
   FactoryStatus,
+  TrendReport,
 } from "../shared/types";
 
 export class MemoryStore {
@@ -296,21 +297,14 @@ export class MemoryStore {
   ): Promise<void> {
     const now = new Date();
     await this.pool.query(
-      `UPDATE tasks SET
-        status = $1,
-        output = COALESCE($2, output),
-        error = COALESCE($3, error),
-        started_at = CASE WHEN $1 = 'in_progress' THEN $4 ELSE started_at END,
-        completed_at = CASE WHEN $1 IN ('completed', 'failed') THEN $4 ELSE completed_at END
-       WHERE id = $5`,
-      [
-        status,
-        extras.output ? JSON.stringify(extras.output) : null,
-        extras.error ?? null,
-        now,
-        taskId,
-      ]
+      `UPDATE tasks SET status = $1, output = COALESCE($2::JSONB, output), error = COALESCE($3, error) WHERE id = $4`,
+      [status, extras.output ? JSON.stringify(extras.output) : null, extras.error ?? null, taskId]
     );
+    if (status === TaskStatus.IN_PROGRESS) {
+      await this.pool.query(`UPDATE tasks SET started_at = $1 WHERE id = $2`, [now, taskId]);
+    } else if (status === TaskStatus.COMPLETED || status === TaskStatus.FAILED) {
+      await this.pool.query(`UPDATE tasks SET completed_at = $1 WHERE id = $2`, [now, taskId]);
+    }
   }
 
   async updateTask(taskId: string, updates: Partial<Task>): Promise<void> {
@@ -469,6 +463,42 @@ export class MemoryStore {
       [productId, limit]
     );
     return result.rows.map(this.rowToLog).reverse();
+  }
+
+  // ─── Trend Reports ──────────────────────────────────────
+
+  async saveTrendReport(report: TrendReport): Promise<void> {
+    await this.pool.query(
+      `INSERT INTO trend_reports (id, domain, clusters, proposals, methodology, search_queries, total_signals, created_at)
+       VALUES (uuid_generate_v4(), $1, $2, $3, $4, $5, $6, $7)`,
+      [
+        report.domain,
+        JSON.stringify(report.clusters),
+        JSON.stringify(report.proposals),
+        report.methodology,
+        JSON.stringify(report.searchQueries),
+        report.totalSignals,
+        report.createdAt,
+      ]
+    );
+  }
+
+  async getTrendReport(id: string): Promise<TrendReport | null> {
+    const result = await this.pool.query(
+      `SELECT * FROM trend_reports WHERE id = $1`,
+      [id]
+    );
+    if (result.rows.length === 0) return null;
+    return this.rowToTrendReport(result.rows[0]);
+  }
+
+  async listTrendReports(domain?: string): Promise<TrendReport[]> {
+    const query = domain
+      ? `SELECT * FROM trend_reports WHERE domain = $1 ORDER BY created_at DESC`
+      : `SELECT * FROM trend_reports ORDER BY created_at DESC`;
+    const params = domain ? [domain] : [];
+    const result = await this.pool.query(query, params);
+    return result.rows.map(this.rowToTrendReport);
   }
 
   // ─── Factory Status ──────────────────────────────────────
@@ -637,6 +667,19 @@ export class MemoryStore {
       message: row.message as string,
       data: row.data ? (typeof row.data === "string" ? JSON.parse(row.data) : row.data as Record<string, unknown>) : undefined,
       timestamp: new Date(row.timestamp as string),
+    };
+  }
+
+  private rowToTrendReport(row: Record<string, unknown>): TrendReport {
+    const parse = (v: unknown) => (typeof v === "string" ? JSON.parse(v) : v);
+    return {
+      domain: row.domain as string,
+      clusters: parse(row.clusters),
+      proposals: parse(row.proposals),
+      methodology: row.methodology as string,
+      searchQueries: parse(row.search_queries),
+      totalSignals: row.total_signals as number,
+      createdAt: new Date(row.created_at as string),
     };
   }
 }

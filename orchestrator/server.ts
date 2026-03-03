@@ -12,6 +12,8 @@ import { MemoryStore } from "../memory/store";
 import { HumanGateEngine } from "../human_gates/engine";
 import { NotificationService } from "../human_gates/notifications";
 import { AgentRegistry } from "../agents/registry";
+import { TrendSearchAgent } from "../agents/trend_search/agent";
+import { AgentRole } from "../shared/types";
 import { Logger } from "../shared/utils/logger";
 
 const logger = new Logger("api-server");
@@ -201,6 +203,86 @@ async function createServer_() {
 
       res.json({ success: true, approved });
     } catch (err) {
+      res.status(500).json({ error: String(err) });
+    }
+  });
+
+  // ─── Trend Search ─────────────────────────────────────
+
+  // Standalone trend discovery
+  app.post("/api/trends/discover", async (req, res) => {
+    try {
+      const { domain, platforms, maxProposals } = req.body;
+
+      if (!domain || typeof domain !== "string" || domain.trim().length < 2) {
+        return res.status(400).json({ error: "Please provide a domain (at least 2 characters)" });
+      }
+
+      const trendAgent = agents.get(AgentRole.TREND_SEARCH) as TrendSearchAgent | undefined;
+      if (!trendAgent) {
+        return res.status(500).json({ error: "Trend Search Agent not available" });
+      }
+
+      const report = await trendAgent.discoverTrends({
+        domain: domain.trim(),
+        platforms,
+        maxProposals,
+      });
+
+      await memory.saveTrendReport(report);
+      res.json(report);
+    } catch (err) {
+      logger.error("Trend discovery failed", { error: String(err) });
+      res.status(500).json({ error: String(err) });
+    }
+  });
+
+  // Standalone idea validation
+  app.post("/api/trends/validate", async (req, res) => {
+    try {
+      const { idea, additionalContext } = req.body;
+
+      if (!idea || typeof idea !== "string" || idea.trim().length < 10) {
+        return res.status(400).json({ error: "Please provide an idea (at least 10 characters)" });
+      }
+
+      const trendAgent = agents.get(AgentRole.TREND_SEARCH) as TrendSearchAgent | undefined;
+      if (!trendAgent) {
+        return res.status(500).json({ error: "Trend Search Agent not available" });
+      }
+
+      const validation = await trendAgent.validateIdea({
+        idea: idea.trim(),
+        additionalContext,
+      });
+
+      res.json(validation);
+    } catch (err) {
+      logger.error("Trend validation failed", { error: String(err) });
+      res.status(500).json({ error: String(err) });
+    }
+  });
+
+  // Submit a trend proposal to the factory pipeline
+  app.post("/api/trends/submit", async (req, res) => {
+    try {
+      const { title, description, problemStatement } = req.body;
+
+      if (!title || !description) {
+        return res.status(400).json({ error: "Please provide title and description" });
+      }
+
+      const idea = `${title}: ${description}${problemStatement ? ` Problem: ${problemStatement}` : ""}`;
+
+      const product = await orchestrator.createProduct({
+        idea,
+        name: title,
+        additionalContext: `Submitted from trend discovery. ${problemStatement ?? ""}`,
+      });
+
+      res.status(201).json(product);
+    } catch (err) {
+      logger.error("Trend submission failed", { error: String(err) });
       res.status(500).json({ error: String(err) });
     }
   });

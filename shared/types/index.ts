@@ -35,6 +35,7 @@ export enum AgentRole {
   BUDGET_MANAGER = "budget_manager",
   ACCOUNTANT = "accountant",
   LAWYER = "lawyer",
+  TREND_SEARCH = "trend_search",
   MEMORY = "memory",
 }
 
@@ -80,6 +81,8 @@ export enum ArtifactType {
   LEGAL_REVIEW = "legal_review",
   CHANGELOG = "changelog",
   DECISION_LOG = "decision_log",
+  TREND_REPORT = "trend_report",
+  TREND_VALIDATION = "trend_validation",
 }
 
 // ─── Core Entities ──────────────────────────────────────────
@@ -463,4 +466,65 @@ export interface FactoryStatus {
   agentsRunning: number;
   pendingHumanGates: number;
   uptime: number;
+}
+
+// ─── Trend Search Types ─────────────────────────────────────
+
+export interface TrendSignal {
+  title: string;
+  url: string;
+  snippet: string;
+  source: string;
+  platform: string;
+  relevanceScore: number;
+}
+
+export interface TrendCluster {
+  name: string;
+  description: string;
+  signals: TrendSignal[];
+  strength: "strong" | "moderate" | "emerging";
+  businessOpportunity: string;
+}
+
+export interface ProjectProposal {
+  title: string;
+  description: string;
+  problemStatement: string;
+  targetAudience: string;
+  supportingTrends: string[];
+  estimatedDemand: "high" | "medium" | "low";
+  competitiveAdvantage: string;
+}
+
+export interface TrendReport {
+  domain: string;
+  clusters: TrendCluster[];
+  proposals: ProjectProposal[];
+  methodology: string;
+  searchQueries: string[];
+  totalSignals: number;
+  createdAt: Date;
+}
+
+export interface TrendValidation {
+  idea: string;
+  verdict: "strong_match" | "partial_match" | "weak_match" | "no_match";
+  confidenceScore: number;
+  supportingTrends: TrendCluster[];
+  opposingSignals: TrendSignal[];
+  marketContext: string;
+  suggestedPivots: string[];
+  summary: string;
+}
+
+export interface TrendDiscoveryRequest {
+  domain: string;
+  platforms?: string[];
+  maxProposals?: number;
+}
+
+export interface TrendValidationRequest {
+  idea: string;
+  additionalContext?: string;
 }

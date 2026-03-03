@@ -111,6 +111,83 @@ export abstract class BaseAgent {
     return content.text;
   }
 
+  // ─── Tool-use LLM loop ──────────────────────────────────
+  protected async thinkWithTools(
+    systemPrompt: string,
+    userMessage: string,
+    tools: Anthropic.Tool[],
+    toolHandler: (name: string, input: Record<string, unknown>) => Promise<string>,
+    context?: ProductContext,
+    maxRounds = 30
+  ): Promise<string> {
+    const messages: Anthropic.MessageParam[] = [
+      { role: "user", content: userMessage },
+    ];
+
+    await this.log(context?.product.id, "info", `Starting tool-use loop`, {
+      toolCount: tools.length,
+    });
+
+    for (let round = 0; round < maxRounds; round++) {
+      const response = await this.client.messages.create({
+        model: this.model,
+        max_tokens: this.maxTokens,
+        system: systemPrompt,
+        tools,
+        messages,
+      });
+
+      // Collect text and tool_use blocks
+      const toolUseBlocks = response.content.filter(
+        (b): b is Anthropic.ContentBlock & { type: "tool_use" } => b.type === "tool_use"
+      );
+      const textBlocks = response.content.filter(
+        (b): b is Anthropic.TextBlock => b.type === "text"
+      );
+
+      // If no tool calls, return the final text
+      if (toolUseBlocks.length === 0) {
+        const finalText = textBlocks.map((b) => b.text).join("\n");
+        await this.log(context?.product.id, "info", `Tool-use loop completed`, {
+          rounds: round + 1,
+          tokensUsed: response.usage.input_tokens + response.usage.output_tokens,
+        });
+        return finalText;
+      }
+
+      // Append assistant message with all content blocks
+      messages.push({ role: "assistant", content: response.content });
+
+      // Process each tool call and append results
+      const toolResults: Anthropic.ToolResultBlockParam[] = [];
+      for (const block of toolUseBlocks) {
+        await this.log(context?.product.id, "debug", `Tool call: ${block.name}`, {
+          input: block.input,
+        });
+
+        try {
+          const result = await toolHandler(block.name, block.input as Record<string, unknown>);
+          toolResults.push({
+            type: "tool_result",
+            tool_use_id: block.id,
+            content: result,
+          });
+        } catch (error) {
+          toolResults.push({
+            type: "tool_result",
+            tool_use_id: block.id,
+            content: `Error: ${String(error)}`,
+            is_error: true,
+          });
+        }
+      }
+
+      messages.push({ role: "user", content: toolResults });
+    }
+
+    throw new Error(`Tool-use loop exceeded max rounds (${maxRounds})`);
+  }
+
   // ─── JSON-enforced LLM call ──────────────────────────────
   protected async thinkJSON<T>(
     systemPrompt: string,

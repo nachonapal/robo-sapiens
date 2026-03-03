@@ -19,6 +19,7 @@ import { ProductAgent } from "./product/agent";
 import { BudgetManagerAgent } from "./budget_manager/agent";
 import { AccountantAgent } from "./accountant/agent";
 import { LawyerAgent } from "./lawyer/agent";
+import { TrendSearchAgent } from "./trend_search/agent";
 
 class StubAgent extends BaseAgent {
   private agentName: string;
@@ -63,6 +64,7 @@ export class AgentRegistry {
     this.agents.set(AgentRole.BUDGET_MANAGER,  new BudgetManagerAgent(memory));
     this.agents.set(AgentRole.ACCOUNTANT,      new AccountantAgent(memory));
     this.agents.set(AgentRole.LAWYER,          new LawyerAgent(memory));
+    this.agents.set(AgentRole.TREND_SEARCH,   new TrendSearchAgent(memory));
 
     // ── No remaining stubs ─────────────────────────────────
     const implemented = this.agents.size;
