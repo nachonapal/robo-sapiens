@@ -5,6 +5,7 @@
 
 import express from "express";
 import { createServer } from "http";
+import path from "path";
 import { Server as SocketIOServer } from "socket.io";
 import cors from "cors";
 import { Orchestrator } from "./orchestrator";
@@ -27,6 +28,7 @@ async function createServer_() {
 
   app.use(cors());
   app.use(express.json());
+  app.use(express.static(path.join(__dirname, "../dashboard")));
 
   // ─── Initialize core services ──────────────────────────
   const memory = new MemoryStore(process.env.DATABASE_URL!, process.env.REDIS_URL!);

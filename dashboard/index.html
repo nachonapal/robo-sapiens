@@ -940,7 +940,7 @@
 
   <script>
     // ── State ──────────────────────────────────────────────
-    const FACTORY_URL = 'http://localhost:3001';
+    const FACTORY_URL = '';
     let products = [];
     let selectedProductId = null;
     let pendingGates = [];
@@ -971,7 +971,7 @@
 
     // ── WebSocket ──────────────────────────────────────────
     function connectWebSocket() {
-      const ws = new WebSocket(`ws://localhost:3001`);
+      const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}`);
 
       ws.onopen = () => {
         document.getElementById('connectionStatus').textContent = 'ONLINE';
