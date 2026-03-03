@@ -1,6 +1,6 @@
 # Agent Toolkit — Claude Code Guide
 
-This repo is a standalone extraction of the **Autonomous Software Factory** agents from [robo-sapiens](https://github.com/nachonapal/robo-sapiens). Use it in Claude Code to manually orchestrate a 15-agent pipeline that takes a raw product idea from concept to deployed product.
+This repo is a standalone extraction of the **Autonomous Software Factory** agents from [robo-sapiens](https://github.com/nachonapal/robo-sapiens). Use it in Claude Code to manually orchestrate a 16-agent pipeline that takes a raw product idea from concept to deployed product.
 
 No database, no Redis, no server. Just an API key and `ts-node`.
 
@@ -54,7 +54,8 @@ Run these agents in order. Each builds on the previous one's artifacts.
 | 10 | Marketing | `marketing` | GTM strategy, channel playbooks, 90-day content calendar |
 | 11 | Sales | `sales` | Pricing tiers, sales playbook, outreach sequences |
 | 12 | DevOps | `devops` | Kubernetes manifests, GitHub Actions CI/CD, monitoring |
-| 13 | Budget Manager | `budget_manager` | 12-month financial projections, cash flow |
+| 13 | **Deployer** | **`deployer`** | **vercel.json · netlify.toml · nginx.conf · Caddyfile · deploy.sh (SSH+rsync) · GitHub Actions** |
+| 14 | Budget Manager | `budget_manager` | 12-month financial projections, cash flow |
 | 14 | Lawyer | `lawyer` | Legal risk review, required documents checklist |
 | 15 | Accountant | `accountant` | Tax compliance calendar, financial reporting framework |
 
@@ -230,6 +231,26 @@ Creates the complete sales system: pricing tiers (free/pro/enterprise), sales pl
 
 ### devops
 Generates deployment infrastructure: Kubernetes manifests (Deployment, Service, Ingress, HPA, ConfigMap, Secrets), GitHub Actions CI/CD pipeline, Nginx config, Prometheus + Grafana monitoring, and operational runbook.
+
+**Requires:** context with `architecture`
+**Produces:** `deployment_config`
+
+---
+
+### deployer ⭐ new
+Generates all static-site deployment infrastructure for **4 platforms** in one shot:
+
+| Platform | Files generated | Notes |
+|---|---|---|
+| **GitHub Pages** | `.github/workflows/deploy-<slug>.yml` | Auto-deploys on push to `main` |
+| **Vercel** | `vercel.json` | `vercel --prod` or connect repo |
+| **Netlify** | `netlify.toml` | Drag-and-drop or `netlify deploy` |
+| **VPS** | `nginx.conf`, `Caddyfile`, `deploy.sh` | SSH + rsync, auto TLS with Certbot/Caddy |
+
+The `deploy.sh` script: SSH connects → backs up current files → rsync uploads → reloads Nginx/Caddy → HTTP smoke test.
+
+**Requires:** context with `prd` + any `code_file` artifacts
+**Produces:** `deployment_config` × 6 (one per platform + guide)
 
 **Requires:** context with `architecture`
 **Produces:** `deployment_config`

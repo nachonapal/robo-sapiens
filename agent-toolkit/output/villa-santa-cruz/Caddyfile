@@ -1,0 +1,58 @@
+# Caddyfile — Villa Santa Cruz del Lago
+# ─────────────────────────────────────────────────────────────────────────────
+# Caddy automatically provisions TLS via Let's Encrypt — no certbot needed.
+#
+# SETUP
+#   1. Install Caddy: https://caddyserver.com/docs/install
+#   2. Copy to server: scp Caddyfile user@your-vps:/etc/caddy/Caddyfile
+#   3. Reload: systemctl reload caddy
+#   4. Point your DNS A record → server IP, then Caddy handles everything else.
+# ─────────────────────────────────────────────────────────────────────────────
+
+yourdomain.com, www.yourdomain.com {
+
+    # Redirect www → apex domain
+    @www host www.yourdomain.com
+    redir @www https://yourdomain.com{uri} permanent
+
+    # Document root
+    root * /var/www/villa-santa-cruz
+
+    # Gzip + Zstd compression
+    encode gzip zstd
+
+    # Security headers
+    header {
+        X-Frame-Options           "DENY"
+        X-Content-Type-Options    "nosniff"
+        Referrer-Policy           "strict-origin-when-cross-origin"
+        Permissions-Policy        "camera=(), microphone=(), geolocation=()"
+        X-XSS-Protection          "1; mode=block"
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        # Remove server fingerprint
+        -Server
+        -X-Powered-By
+    }
+
+    # Cache static assets 1 year
+    @static {
+        path *.css *.js *.woff2 *.woff *.ttf *.ico *.jpg *.jpeg *.png *.gif *.svg *.webp
+    }
+    header @static Cache-Control "public, max-age=31536000, immutable"
+
+    # HTML — always revalidate
+    @html {
+        path *.html
+    }
+    header @html Cache-Control "no-cache, no-store, must-revalidate"
+
+    # SPA fallback: unknown paths → index.html
+    try_files {path} {path}/ /index.html
+
+    # Serve files
+    file_server
+
+    # Deny hidden files
+    @hidden path /.*
+    respond @hidden 404
+}

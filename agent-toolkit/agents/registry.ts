@@ -20,6 +20,7 @@ import { BudgetManagerAgent } from "./budget_manager/agent";
 import { AccountantAgent } from "./accountant/agent";
 import { LawyerAgent } from "./lawyer/agent";
 import { TrendSearchAgent } from "./trend_search/agent";
+import { DeployerAgent } from "./deployer/agent";
 
 class StubAgent extends BaseAgent {
   private agentName: string;
@@ -64,7 +65,8 @@ export class AgentRegistry {
     this.agents.set(AgentRole.BUDGET_MANAGER,  new BudgetManagerAgent(memory));
     this.agents.set(AgentRole.ACCOUNTANT,      new AccountantAgent(memory));
     this.agents.set(AgentRole.LAWYER,          new LawyerAgent(memory));
-    this.agents.set(AgentRole.TREND_SEARCH,   new TrendSearchAgent(memory));
+    this.agents.set(AgentRole.TREND_SEARCH,    new TrendSearchAgent(memory));
+    this.agents.set(AgentRole.DEVOPS,          new DeployerAgent(memory));   // enhanced with static deploy
 
     // ── No remaining stubs ─────────────────────────────────
     const implemented = this.agents.size;
