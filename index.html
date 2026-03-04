@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<!-- build: 2026-03-03 -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Villa Santa Cruz del Lago · Córdoba, Argentina</title>
+  <meta name="description" content="Descubrí Villa Santa Cruz del Lago, un destino serrano sobre las costas del lago San Roque en Córdoba. Deportes náuticos, naturaleza, gastronomía y descanso total." />
+  <meta name="keywords" content="Villa Santa Cruz del Lago, Córdoba, turismo, lago San Roque, sierras, vacaciones, Argentina" />
+  <meta property="og:title" content="Villa Santa Cruz del Lago · Donde las sierras besan el lago" />
+  <meta property="og:description" content="Un rincón serrano único sobre el lago San Roque. Kayak, pesca, trekking, gastronomía y atardeceres que no olvidarás." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Design tokens ───────────────────────────────────────── */
+    :root {
+      --primary:        #0E6BA8;
+      --primary-dark:   #094C7B;
+      --primary-light:  #D6EAF8;
+      --secondary:      #2D6A4F;
+      --secondary-light:#D1E8DB;
+      --accent:         #E8964D;
+      --accent-light:   #FDEBD0;
+      --bg:             #FFFFFF;
+      --surface:        #F6FAFD;
+      --surface-alt:    #EEF5FD;
+      --text:           #1A2332;
+      --text-muted:     #5C6B7E;
+      --text-light:     #8EA0B3;
+      --border:         #DDE6F0;
+      --white:          #FFFFFF;
+
+      --font-display:   'Playfair Display', Georgia, serif;
+      --font-body:      'Inter', system-ui, sans-serif;
+
+      --radius-sm:      6px;
+      --radius:         12px;
+      --radius-lg:      20px;
+      --radius-full:    9999px;
+
+      --shadow-sm:      0 1px 3px rgba(0,0,0,.08);
+      --shadow:         0 4px 20px rgba(0,0,0,.10);
+      --shadow-lg:      0 12px 40px rgba(0,0,0,.14);
+
+      --transition:     all 0.28s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ── Reset ───────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.65; }
+    img  { display: block; max-width: 100%; }
+    a    { color: inherit; text-decoration: none; }
+    ul   { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ── Utility ─────────────────────────────────────────────── */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .section    { padding: 96px 0; }
+    .section-sm { padding: 64px 0; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 14px;
+      border-radius: var(--radius-full);
+    }
+    .badge--green { color: var(--secondary); background: var(--secondary-light); }
+    .badge--gold  { color: #A0521A; background: var(--accent-light); }
+
+    .section-label { margin-bottom: 16px; }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 1.075rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+    .section-header { margin-bottom: 56px; }
+    .section-header--center { text-align: center; }
+    .section-header--center .section-subtitle { margin: 0 auto; }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Navbar ──────────────────────────────────────────────── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: var(--transition);
+    }
+    .navbar.scrolled {
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px);
+      padding: 14px 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .navbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .navbar__logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      transition: var(--transition);
+    }
+    .navbar.scrolled .navbar__logo { color: var(--text); }
+    .navbar__logo-icon {
+      width: 36px; height: 36px;
+      background: var(--primary);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .navbar__nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .navbar__nav a {
+      font-size: .9rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.85);
+      transition: var(--transition);
+    }
+    .navbar.scrolled .navbar__nav a { color: var(--text-muted); }
+    .navbar__nav a:hover { color: var(--white); }
+    .navbar.scrolled .navbar__nav a:hover { color: var(--primary); }
+    .navbar__cta {
+      padding: 10px 22px;
+      background: var(--accent);
+      color: var(--white);
+      border-radius: var(--radius-full);
+      font-size: .875rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .navbar__cta:hover { background: #d4813e; color: var(--white) !important; transform: translateY(-1px); }
+
+    .navbar__hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+    .navbar__hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .navbar.scrolled .navbar__hamburger span { background: var(--text); }
+
+    .navbar__mobile {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--white);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .navbar__mobile.open { display: flex; }
+    .navbar__mobile a {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: color .2s;
+    }
+    .navbar__mobile a:hover { color: var(--primary); }
+    .navbar__mobile-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      font-size: 24px;
+      color: var(--text-muted);
+    }
+
+    /* ── Hero ────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 640px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          160deg,
+          rgba(9,76,123,.82) 0%,
+          rgba(14,107,168,.55) 40%,
+          rgba(45,106,79,.40) 100%
+        ),
+        radial-gradient(ellipse 120% 80% at 60% 70%, #1B7FBE 0%, #0D4C7A 50%, #1C3A26 100%);
+      animation: heroBgShift 18s ease-in-out infinite alternate;
+    }
+
+    /* Simulated water ripple layer */
+    .hero__water {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      height: 35%;
+      background: linear-gradient(to bottom, rgba(14,107,168,.3), rgba(9,76,123,.6));
+      opacity: .6;
+      animation: waterShimmer 6s ease-in-out infinite;
+    }
+
+    /* Mountain silhouettes */
+    .hero__mountains {
+      position: absolute;
+      bottom: 28%;
+      left: 0; right: 0;
+      height: 300px;
+      background:
+        /* Far mountain range */
+        radial-gradient(ellipse 80% 60% at 20% 100%, rgba(45,70,45,.7) 0%, transparent 70%),
+        radial-gradient(ellipse 70% 55% at 50% 100%, rgba(35,60,40,.65) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 50% at 80% 100%, rgba(40,65,45,.60) 0%, transparent 60%);
+      filter: blur(0.5px);
+    }
+
+    @keyframes heroBgShift {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    @keyframes waterShimmer {
+      0%, 100% { transform: scaleX(1); }
+      50%        { transform: scaleX(1.02) translateX(-1%); }
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+    }
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.75);
+      margin-bottom: 20px;
+    }
+    .hero__eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px; height: 1.5px;
+      background: var(--accent);
+    }
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .hero__title em {
+      font-style: italic;
+      color: rgba(255,255,255,.85);
+    }
+    .hero__tagline {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      font-style: italic;
+      color: rgba(255,255,255,.75);
+      margin-bottom: 28px;
+    }
+    .hero__description {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.8);
+      max-width: 520px;
+      line-height: 1.75;
+      margin-bottom: 44px;
+    }
+    .hero__actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius-full);
+      font-size: .95rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .btn--primary {
+      background: var(--accent);
+      color: var(--white);
+    }
+    .btn--primary:hover { background: #d4813e; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,150,77,.4); }
+    .btn--outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,.55);
+    }
+    .btn--outline:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.9); }
+
+    .hero__scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,.55);
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      animation: scrollBounce 2.2s ease-in-out infinite;
+    }
+    .hero__scroll svg { width: 20px; height: 20px; }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%        { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ── Stats bar ───────────────────────────────────────────── */
+    .stats {
+      background: var(--primary);
+      padding: 0;
+    }
+    .stats__inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      divide-x: 1px solid rgba(255,255,255,.15);
+    }
+    .stats__item {
+      padding: 28px 24px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,.15);
+    }
+    .stats__item:last-child { border-right: none; }
+    .stats__number {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stats__label {
+      font-size: .82rem;
+      color: rgba(255,255,255,.7);
+      font-weight: 500;
+      letter-spacing: .02em;
+    }
+
+    /* ── About ───────────────────────────────────────────────── */
+    .about { background: var(--bg); }
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .about__visual {
+      position: relative;
+    }
+    .about__img-main {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(135deg, #0E6BA8 0%, #2D6A4F 60%, #1B4A30 100%);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+    }
+    /* Simulated lake/mountain scene inside the frame */
+    .about__img-main::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 100% 50% at 50% 100%, rgba(14,107,168,.9) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 40% at 30% 60%, rgba(45,106,79,.6) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 30% at 70% 55%, rgba(35,90,60,.5) 0%, transparent 45%);
+    }
+    .about__img-caption {
+      position: relative;
+      z-index: 1;
+      background: rgba(0,0,0,.45);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      color: rgba(255,255,255,.9);
+      font-size: .82rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .about__img-badge {
+      position: absolute;
+      top: -16px; right: -16px;
+      background: var(--accent);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      font-weight: 700;
+    }
+    .about__img-badge-num  { font-size: 1.8rem; font-family: var(--font-display); line-height: 1; }
+    .about__img-badge-text { font-size: .72rem; letter-spacing: .06em; opacity: .85; }
+    .about__content p { color: var(--text-muted); line-height: 1.85; margin-bottom: 20px; }
+    .about__features {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .about__feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .about__feature-icon {
+      width: 40px; height: 40px;
+      min-width: 40px;
+      background: var(--primary-light);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .about__feature-text strong { font-size: .95rem; display: block; margin-bottom: 2px; }
+    .about__feature-text span { font-size: .85rem; color: var(--text-muted); }
+
+    /* ── Activities ──────────────────────────────────────────── */
+    .activities { background: var(--surface); }
+    .activities__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .activity-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .activity-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--primary-light); }
+    .activity-card__thumb {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .activity-card__thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: .18;
+    }
+    .activity-card__thumb--water { background: linear-gradient(135deg, #D6EAF8, #85C1E9); }
+    .activity-card__thumb--water::after { background: var(--primary); }
+    .activity-card__thumb--fish  { background: linear-gradient(135deg, #D1E8DB, #82C3A1); }
+    .activity-card__thumb--fish::after  { background: var(--secondary); }
+    .activity-card__thumb--hike  { background: linear-gradient(135deg, #D1E8DB, #6AAE8A); }
+    .activity-card__thumb--hike::after  { background: var(--secondary); }
+    .activity-card__thumb--food  { background: linear-gradient(135deg, #FDEBD0, #F0B27A); }
+    .activity-card__thumb--food::after  { background: var(--accent); }
+    .activity-card__thumb--camp  { background: linear-gradient(135deg, #EAFAF1, #82C3A1); }
+    .activity-card__thumb--camp::after  { background: var(--secondary); }
+    .activity-card__thumb--photo { background: linear-gradient(135deg, #D6EAF8, #5DADE2); }
+    .activity-card__thumb--photo::after { background: var(--primary); }
+    .activity-card__body { padding: 24px; }
+    .activity-card__title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+    .activity-card__text { font-size: .875rem; color: var(--text-muted); line-height: 1.7; }
+    .activity-card__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    .tag {
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background: var(--surface);
+      color: var(--text-muted);
+    }
+
+    /* ── Gallery ─────────────────────────────────────────────── */
+    .gallery { background: var(--bg); overflow: hidden; }
+    .gallery__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 220px);
+      gap: 12px;
+    }
+    .gallery__item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery__item--wide { grid-column: span 2; }
+    .gallery__item--tall { grid-row: span 2; }
+    .gallery__item-bg {
+      width: 100%; height: 100%;
+      transition: transform .5s ease;
+    }
+    .gallery__item:hover .gallery__item-bg { transform: scale(1.06); }
+    .gallery__item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9,76,123,.6) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity .3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+    }
+    .gallery__item:hover .gallery__item-overlay { opacity: 1; }
+    .gallery__item-label { color: var(--white); font-size: .82rem; font-weight: 600; }
+
+    /* Gallery item colors — simulating real landscape photos */
+    .gi-1 .gallery__item-bg { background: linear-gradient(160deg, #87CEEB 0%, #0E6BA8 40%, #2D6A4F 100%); }
+    .gi-2 .gallery__item-bg { background: linear-gradient(145deg, #F4C47D 0%, #E8964D 30%, #C0392B 60%, #922B21 100%); } /* sunset */
+    .gi-3 .gallery__item-bg { background: linear-gradient(170deg, #A8D8B9 0%, #2D6A4F 50%, #1B4A30 100%); } /* sierra */
+    .gi-4 .gallery__item-bg { background: linear-gradient(140deg, #D6EAF8 0%, #85C1E9 40%, #0E6BA8 100%); } /* water */
+    .gi-5 .gallery__item-bg { background: linear-gradient(150deg, #FDEBD0 0%, #F0B27A 40%, #E8964D 100%); } /* beach */
+    .gi-6 .gallery__item-bg { background: linear-gradient(155deg, #D5F5E3 0%, #82C3A1 40%, #2D6A4F 100%); } /* green hills */
+
+    /* ── Seasons ─────────────────────────────────────────────── */
+    .seasons { background: var(--surface-alt); }
+    .seasons__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .season-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      border: 1.5px solid var(--border);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .season-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    .season-card--summer::before  { background: linear-gradient(90deg, #E8964D, #F4C47D); }
+    .season-card--autumn::before  { background: linear-gradient(90deg, #C0392B, #E59866); }
+    .season-card--winter::before  { background: linear-gradient(90deg, #5DADE2, #A9D0F5); }
+    .season-card--spring::before  { background: linear-gradient(90deg, #2ECC71, #82E0AA); }
+    .season-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .season-card__emoji { font-size: 36px; margin-bottom: 12px; display: block; }
+    .season-card__name  { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+    .season-card__months { font-size: .78rem; font-weight: 600; color: var(--text-light); letter-spacing: .05em; margin-bottom: 14px; text-transform: uppercase; }
+    .season-card__text  { font-size: .85rem; color: var(--text-muted); line-height: 1.65; }
+    .season-card__best  {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: .72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    .season-card--summer .season-card__best { background: var(--accent-light); color: #A0521A; }
+    .season-card--spring .season-card__best { background: var(--secondary-light); color: var(--secondary); }
+
+    /* ── Getting there ───────────────────────────────────────── */
+    .location { background: var(--bg); }
+    .location__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .location__map {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      height: 360px;
+      background:
+        /* Simulated map */
+        linear-gradient(0deg, rgba(14,107,168,.15) 0%, transparent 40%),
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(14,107,168,.06) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(14,107,168,.06) 40px),
+        linear-gradient(160deg, #EBF5FB 0%, #D6EAF8 30%, #A9D0F5 60%, #EAF9F1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+    .location__map-pin {
+      width: 48px; height: 48px;
+      background: var(--primary);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      box-shadow: 0 4px 16px rgba(14,107,168,.4);
+      animation: pinPulse 2s ease-in-out infinite;
+    }
+    .location__map-pin::after {
+      content: '📍';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%) rotate(45deg);
+      font-size: 20px;
+    }
+    @keyframes pinPulse {
+      0%, 100% { box-shadow: 0 4px 16px rgba(14,107,168,.4); }
+      50%        { box-shadow: 0 4px 32px rgba(14,107,168,.7); }
+    }
+    .location__map-label {
+      background: rgba(255,255,255,.95);
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: .9rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .location__options { display: flex; flex-direction: column; gap: 20px; }
+    .transport-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .transport-card:hover { border-color: var(--primary-light); background: var(--surface-alt); }
+    .transport-card__icon { font-size: 28px; line-height: 1; }
+    .transport-card__title { font-weight: 600; font-size: .95rem; margin-bottom: 4px; }
+    .transport-card__text { font-size: .85rem; color: var(--text-muted); line-height: 1.6; }
+    .transport-card__time {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* ── Accommodations ──────────────────────────────────────── */
+    .stays { background: var(--surface); }
+    .stays__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .stay-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .stay-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .stay-card__thumb {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+    .stay-card__thumb--cabin { background: linear-gradient(135deg, #FDEBD0, #E59866); }
+    .stay-card__thumb--hostel{ background: linear-gradient(135deg, #D5EEF5, #85C1E9); }
+    .stay-card__thumb--camping{ background: linear-gradient(135deg, #D5F5E3, #82C3A1); }
+    .stay-card__body { padding: 20px; }
+    .stay-card__name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+    .stay-card__price { font-size: .82rem; color: var(--primary); font-weight: 600; margin-bottom: 10px; }
+    .stay-card__text { font-size: .85rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── Tips ────────────────────────────────────────────────── */
+    .tips { background: var(--primary); overflow: hidden; position: relative; }
+    .tips::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      background: rgba(255,255,255,.04);
+      border-radius: 50%;
+    }
+    .tips::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -60px;
+      width: 300px; height: 300px;
+      background: rgba(255,255,255,.03);
+      border-radius: 50%;
+    }
+    .tips .section-title { color: var(--white); }
+    .tips .section-subtitle { color: rgba(255,255,255,.7); }
+    .tips .badge { background: rgba(255,255,255,.15); color: rgba(255,255,255,.9); }
+    .tips__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .tip-card {
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      gap: 16px;
+      transition: var(--transition);
+    }
+    .tip-card:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); }
+    .tip-card__num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: rgba(255,255,255,.25);
+      line-height: 1;
+      min-width: 36px;
+    }
+    .tip-card__content strong { display: block; color: var(--white); font-size: .95rem; margin-bottom: 6px; }
+    .tip-card__content p { color: rgba(255,255,255,.7); font-size: .85rem; line-height: 1.65; }
+
+    /* ── CTA ─────────────────────────────────────────────────── */
+    .cta-section { background: var(--bg); }
+    .cta-box {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, #1A7EB5 100%);
+      border-radius: var(--radius-lg);
+      padding: 72px 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: -60px;
+      width: 300px; height: 300px;
+      background: rgba(255,255,255,.05);
+      border-radius: 50%;
+    }
+    .cta-box::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: -40px;
+      width: 280px; height: 280px;
+      background: rgba(255,255,255,.04);
+      border-radius: 50%;
+    }
+    .cta-box__content { position: relative; z-index: 1; }
+    .cta-box__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .cta-box__sub { font-size: 1.05rem; color: rgba(255,255,255,.75); margin-bottom: 36px; }
+    .cta-box__actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn--white { background: var(--white); color: var(--primary); font-weight: 700; }
+    .btn--white:hover { background: var(--surface); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+    .btn--outline-white { border: 1.5px solid rgba(255,255,255,.5); color: var(--white); }
+    .btn--outline-white:hover { background: rgba(255,255,255,.12); border-color: var(--white); }
+
+    /* ── Footer ──────────────────────────────────────────────── */
+    .footer { background: var(--text); color: rgba(255,255,255,.7); padding: 56px 0 32px; }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer__brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .footer__brand-logo-icon {
+      width: 32px; height: 32px;
+      background: var(--primary);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .footer__brand p { font-size: .85rem; line-height: 1.7; max-width: 240px; }
+    .footer__col-title { color: var(--white); font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 18px; }
+    .footer__links { display: flex; flex-direction: column; gap: 10px; }
+    .footer__links a { font-size: .875rem; transition: color .2s; }
+    .footer__links a:hover { color: var(--white); }
+    .footer__social { display: flex; gap: 10px; margin-top: 20px; }
+    .footer__social a {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,.08);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      transition: var(--transition);
+    }
+    .footer__social a:hover { background: var(--primary); }
+    .footer__bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .8rem;
+    }
+    .footer__bottom a { color: rgba(255,255,255,.5); }
+    .footer__bottom a:hover { color: var(--white); }
+
+    /* ── Responsive ──────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .about__grid    { grid-template-columns: 1fr; gap: 48px; }
+      .activities__grid { grid-template-columns: repeat(2, 1fr); }
+      .seasons__grid  { grid-template-columns: repeat(2, 1fr); }
+      .location__grid { grid-template-columns: 1fr; }
+      .stays__grid    { grid-template-columns: repeat(2, 1fr); }
+      .tips__grid     { grid-template-columns: 1fr; }
+      .footer__grid   { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .stats__inner   { grid-template-columns: repeat(2, 1fr); }
+      .gallery__grid  { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 200px); }
+      .gallery__item--wide { grid-column: span 1; }
+      .gallery__item--tall { grid-row: span 1; }
+    }
+    @media (max-width: 640px) {
+      .section    { padding: 64px 0; }
+      .activities__grid { grid-template-columns: 1fr; }
+      .seasons__grid { grid-template-columns: 1fr; }
+      .stays__grid   { grid-template-columns: 1fr; }
+      .footer__grid  { grid-template-columns: 1fr; }
+      .cta-box       { padding: 48px 28px; }
+      .hero__actions { flex-direction: column; }
+      .navbar__nav   { display: none; }
+      .navbar__hamburger { display: flex; }
+      .footer__bottom { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── Navbar ────────────────────────────────────────────── -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="#" class="navbar__logo">
+          <div class="navbar__logo-icon">⛵</div>
+          <span>Villa Santa Cruz del Lago</span>
+        </a>
+        <ul class="navbar__nav">
+          <li><a href="#actividades">Actividades</a></li>
+          <li><a href="#temporada">Temporada</a></li>
+          <li><a href="#comollegar">Cómo llegar</a></li>
+          <li><a href="#alojamiento">Alojamiento</a></li>
+          <li><a href="#contacto" class="navbar__cta">Planificá tu visita</a></li>
+        </ul>
+        <button class="navbar__hamburger" id="hamburger" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="navbar__mobile" id="mobileMenu">
+    <button class="navbar__mobile-close" id="mobileClose">✕</button>
+    <a href="#actividades" class="mobile-link">Actividades</a>
+    <a href="#temporada" class="mobile-link">Temporada</a>
+    <a href="#comollegar" class="mobile-link">Cómo llegar</a>
+    <a href="#alojamiento" class="mobile-link">Alojamiento</a>
+    <a href="#contacto" class="mobile-link">Planificá tu visita</a>
+  </div>
+
+  <!-- ── Hero ─────────────────────────────────────────────── -->
+  <section class="hero" id="inicio">
+    <div class="hero__bg"></div>
+    <div class="hero__mountains"></div>
+    <div class="hero__water"></div>
+
+    <div class="container hero__content">
+      <div class="hero__eyebrow">Córdoba, Argentina · Valle de Punilla</div>
+      <h1 class="hero__title">
+        Villa Santa Cruz<br/><em>del Lago</em>
+      </h1>
+      <p class="hero__tagline">Donde las sierras besan el lago</p>
+      <p class="hero__description">
+        Un destino único sobre las costas del lago San Roque. Naturaleza serrana,
+        deportes náuticos, gastronomía auténtica y atardeceres que se quedan para siempre.
+      </p>
+      <div class="hero__actions">
+        <a href="#actividades" class="btn btn--primary">
+          ✦ Explorá el destino
+        </a>
+        <a href="#comollegar" class="btn btn--outline">
+          ↗ Cómo llegar
+        </a>
+      </div>
+    </div>
+
+    <a href="#sobre" class="hero__scroll">
+      <span>Scrolleá</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </a>
+  </section>
+
+  <!-- ── Stats ─────────────────────────────────────────────── -->
+  <div class="stats">
+    <div class="container">
+      <div class="stats__inner">
+        <div class="stats__item animate-on-scroll">
+          <div class="stats__number">1.600</div>
+          <div class="stats__label">hectáreas de lago</div>
+        </div>
+        <div class="stats__item animate-on-scroll">
+          <div class="stats__number">700+</div>
+          <div class="stats__label">metros de altura</div>
+        </div>
+        <div class="stats__item animate-on-scroll">
+          <div class="stats__number">60 km</div>
+          <div class="stats__label">de la Ciudad de Córdoba</div>
+        </div>
+        <div class="stats__item animate-on-scroll">
+          <div class="stats__number">12</div>
+          <div class="stats__label">meses de turismo activo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── About ─────────────────────────────────────────────── -->
+  <section class="about section" id="sobre">
+    <div class="container">
+      <div class="about__grid">
+        <div class="about__visual animate-on-scroll">
+          <div class="about__img-main">
+            <div class="about__img-caption">
+              📸 Lago San Roque al atardecer, visto desde Villa Santa Cruz
+            </div>
+          </div>
+          <div class="about__img-badge">
+            <div class="about__img-badge-num">★ 4.8</div>
+            <div class="about__img-badge-text">Destino recomendado</div>
+          </div>
+        </div>
+
+        <div class="about__content animate-on-scroll">
+          <span class="badge section-label">El destino</span>
+          <h2 class="section-title">Un rincón serrano con sabor propio</h2>
+          <p>
+            Villa Santa Cruz del Lago es un balneario serrano ubicado sobre las costas del
+            embalse San Roque, en el Valle de Punilla, Córdoba. Rodeada por las Sierras Chicas
+            y Grandes, la villa combina la tranquilidad del campo con la energía del agua.
+          </p>
+          <p>
+            A tan solo 60 km de la ciudad de Córdoba, es el escape perfecto para quienes
+            buscan desconectarse sin sacrificar comodidad. Sus costas, campings, restaurantes
+            de cocina serrana y sunsets únicos la convierten en un destino que enamora
+            a primera vista.
+          </p>
+          <div class="about__features">
+            <div class="about__feature">
+              <div class="about__feature-icon">🌊</div>
+              <div class="about__feature-text">
+                <strong>Lago San Roque</strong>
+                <span>Embalse de 1.600 ha ideal para deportes náuticos, pesca y baños</span>
+              </div>
+            </div>
+            <div class="about__feature">
+              <div class="about__feature-icon">⛰️</div>
+              <div class="about__feature-text">
+                <strong>Sierras Chicas y Grandes</strong>
+                <span>Senderos de trekking con vistas panorámicas y flora autóctona</span>
+              </div>
+            </div>
+            <div class="about__feature">
+              <div class="about__feature-icon">🏘️</div>
+              <div class="about__feature-text">
+                <strong>Villa con identidad propia</strong>
+                <span>Mercados artesanales, cocina serrana y comunidad cálida</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Activities ────────────────────────────────────────── -->
+  <section class="activities section" id="actividades">
+    <div class="container">
+      <div class="section-header section-header--center animate-on-scroll">
+        <span class="badge section-label">Qué hacer</span>
+        <h2 class="section-title">Actividades para todos los gustos</h2>
+        <p class="section-subtitle">
+          Desde deportes acuáticos de adrenalina hasta tardes de relax en la costa —
+          Villa Santa Cruz del Lago tiene algo para cada tipo de viajero.
+        </p>
+      </div>
+
+      <div class="activities__grid">
+        <div class="activity-card animate-on-scroll">
+          <div class="activity-card__thumb activity-card__thumb--water">🏄</div>
+          <div class="activity-card__body">
+            <div class="activity-card__title">Deportes Náuticos</div>
+            <p class="activity-card__text">
+              Kayak, windsurf, moto de agua, wakeboard y navegación a vela en las aguas
+              tranquilas del lago San Roque. Hay escuelas y equipos de alquiler para
+              principiantes y experimentados.
+            </p>
+            <div class="activity-card__tags">
+              <span class="tag">Todo el año</span>
+              <span class="tag">Alquiler disponible</span>
+              <span class="tag">Para principiantes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-card animate-on-scroll">
+          <div class="activity-card__thumb activity-card__thumb--fish">🎣</div>
+          <div class="activity-card__body">
+            <div class="activity-card__title">Pesca Deportiva</div>
+            <p class="activity-card__text">
+              El lago San Roque es uno de los mejores spots de pesca de Córdoba. Pejerrey,
+              truchas y bagres en abundancia. Se puede pescar desde la orilla o contratando
+              excursiones en bote.
+            </p>
+            <div class="activity-card__tags">
+              <span class="tag">Otoño · Invierno</span>
+              <span class="tag">Requiere licencia</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-card animate-on-scroll">
+          <div class="activity-card__thumb activity-card__thumb--hike">🥾</div>
+          <div class="activity-card__body">
+            <div class="activity-card__title">Trekking Serrano</div>
+            <p class="activity-card__text">
+              Senderos de todos los niveles entre algarrobos, espinillos y talas autóctonos.
+              El cerro Champaquí y los miradores de la sierra ofrecen vistas impresionantes
+              del lago y los valles.
+            </p>
+            <div class="activity-card__tags">
+              <span class="tag">Primavera · Otoño</span>
+              <span class="tag">Con guía disponible</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-card animate-on-scroll">
+          <div class="activity-card__thumb activity-card__thumb--food">🍽️</div>
+          <div class="activity-card__body">
+            <div class="activity-card__title">Gastronomía Serrana</div>
+            <p class="activity-card__text">
+              Restaurantes con vista al lago que sirven cocina cordobesa: cabrito al asador,
+              humitas, empanadas de río. Productores locales de quesos, dulces y vinos
+              artesanales de las sierras.
+            </p>
+            <div class="activity-card__tags">
+              <span class="tag">Todo el año</span>
+              <span class="tag">Productos locales</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-card animate-on-scroll">
+          <div class="activity-card__thumb activity-card__thumb--camp">⛺</div>
+          <div class="activity-card__body">
+            <div class="activity-card__title">Camping & Fogón</div>
+            <p class="activity-card__text">
+              Campings con acceso directo al lago, zonas de asado y entornos naturales
+              únicos. La noche cerrada de las sierras y el cielo estrellado hacen del
+              camping una experiencia transformadora.
+            </p>
+            <div class="activity-card__tags">
+              <span class="tag">Verano</span>
+              <span class="tag">Familiar</span>
+              <span class="tag">Con servicios</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-card animate-on-scroll">
+          <div class="activity-card__thumb activity-card__thumb--photo">📸</div>
+          <div class="activity-card__body">
+            <div class="activity-card__title">Atardeceres & Fotografía</div>
+            <p class="activity-card__text">
+              Los atardeceres de Villa Santa Cruz del Lago son un espectáculo irrepetible.
+              Los colores del cielo reflejados en el lago y el perfil de las sierras crean
+              postales naturales únicas en su tipo.
+            </p>
+            <div class="activity-card__tags">
+              <span class="tag">Todo el año</span>
+              <span class="tag">Mejor en invierno</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Gallery ───────────────────────────────────────────── -->
+  <section class="gallery section-sm">
+    <div class="container">
+      <div class="section-header section-header--center animate-on-scroll">
+        <span class="badge section-label">Galería</span>
+        <h2 class="section-title">Imágenes que hablan solas</h2>
+      </div>
+      <div class="gallery__grid">
+        <div class="gallery__item gallery__item--wide gi-1 animate-on-scroll">
+          <div class="gallery__item-bg"></div>
+          <div class="gallery__item-overlay"><span class="gallery__item-label">Lago San Roque al mediodía</span></div>
+        </div>
+        <div class="gallery__item gi-2 animate-on-scroll">
+          <div class="gallery__item-bg"></div>
+          <div class="gallery__item-overlay"><span class="gallery__item-label">Atardecer dorado</span></div>
+        </div>
+        <div class="gallery__item gallery__item--tall gi-3 animate-on-scroll">
+          <div class="gallery__item-bg"></div>
+          <div class="gallery__item-overlay"><span class="gallery__item-label">Sierra verde</span></div>
+        </div>
+        <div class="gallery__item gi-4 animate-on-scroll">
+          <div class="gallery__item-bg"></div>
+          <div class="gallery__item-overlay"><span class="gallery__item-label">Deportes en el lago</span></div>
+        </div>
+        <div class="gallery__item gi-5 animate-on-scroll">
+          <div class="gallery__item-bg"></div>
+          <div class="gallery__item-overlay"><span class="gallery__item-label">Costa del balneario</span></div>
+        </div>
+        <div class="gallery__item gi-6 animate-on-scroll">
+          <div class="gallery__item-bg"></div>
+          <div class="gallery__item-overlay"><span class="gallery__item-label">Cerros al amanecer</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Seasons ───────────────────────────────────────────── -->
+  <section class="seasons section" id="temporada">
+    <div class="container">
+      <div class="section-header section-header--center animate-on-scroll">
+        <span class="badge section-label">¿Cuándo ir?</span>
+        <h2 class="section-title">Bella en todas las estaciones</h2>
+        <p class="section-subtitle">
+          Villa Santa Cruz del Lago tiene algo especial en cada época del año.
+          Elegí la temporada que mejor se adapte a lo que buscás.
+        </p>
+      </div>
+
+      <div class="seasons__grid">
+        <div class="season-card season-card--summer animate-on-scroll">
+          <span class="season-card__emoji">☀️</span>
+          <div class="season-card__name">Verano</div>
+          <div class="season-card__months">Diciembre · Enero · Febrero</div>
+          <p class="season-card__text">
+            La temporada alta. El lago es el protagonista: playa, deportes náuticos,
+            camping bajo las estrellas y vida nocturna animada. Temperaturas de 28–35°C.
+          </p>
+          <span class="season-card__best">⭐ Temporada alta</span>
+        </div>
+
+        <div class="season-card season-card--autumn animate-on-scroll">
+          <span class="season-card__emoji">🍂</span>
+          <div class="season-card__name">Otoño</div>
+          <div class="season-card__months">Marzo · Abril · Mayo</div>
+          <p class="season-card__text">
+            Las sierras se tiñen de ocre y dorado. Clima ideal para trekking y pesca.
+            Menos turistas, precios más accesibles y una paleta de colores que enamora.
+          </p>
+          <span class="season-card__best">🥾 Ideal para senderismo</span>
+        </div>
+
+        <div class="season-card season-card--winter animate-on-scroll">
+          <span class="season-card__emoji">❄️</span>
+          <div class="season-card__name">Invierno</div>
+          <div class="season-card__months">Junio · Julio · Agosto</div>
+          <p class="season-card__text">
+            El secreto mejor guardado. Atardeceres espectaculares sobre el lago quieto,
+            fogones al aire libre y toda la serenidad serrana sin multitudes. 10–18°C.
+          </p>
+          <span class="season-card__best">📸 Mejor para fotografía</span>
+        </div>
+
+        <div class="season-card season-card--spring animate-on-scroll">
+          <span class="season-card__emoji">🌸</span>
+          <div class="season-card__name">Primavera</div>
+          <div class="season-card__months">Septiembre · Octubre · Noviembre</div>
+          <p class="season-card__text">
+            La sierra despierta. Flores de espinillo, aves migratorias y temperaturas
+            perfectas (18–26°C). La mejor época para actividades al aire libre antes
+            del verano.
+          </p>
+          <span class="season-card__best">🌿 Naturaleza en su punto</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Getting there ─────────────────────────────────────── -->
+  <section class="location section" id="comollegar">
+    <div class="container">
+      <div class="location__grid">
+        <div class="animate-on-scroll">
+          <span class="badge section-label">Cómo llegar</span>
+          <h2 class="section-title">A pocas horas del país entero</h2>
+          <p class="section-subtitle" style="margin-bottom:36px;">
+            Villa Santa Cruz del Lago está sobre la Ruta Provincial 38, en el corazón
+            del Valle de Punilla. Llegar es simple desde cualquier punto del país.
+          </p>
+          <div class="location__options">
+            <div class="transport-card">
+              <span class="transport-card__icon">🚗</span>
+              <div>
+                <div class="transport-card__title">En auto desde Córdoba Capital</div>
+                <p class="transport-card__text">Por la Ruta 38, pasando por Villa Carlos Paz. El recorrido es completamente pavimentado y señalizado.</p>
+                <span class="transport-card__time">⏱ 1 hora aproximadamente</span>
+              </div>
+            </div>
+            <div class="transport-card">
+              <span class="transport-card__icon">🚌</span>
+              <div>
+                <div class="transport-card__title">En colectivo desde Córdoba</div>
+                <p class="transport-card__text">Salidas frecuentes desde la Terminal de Ómnibus de Córdoba con empresas como Sierras Cordobesas y Cosquín Bus.</p>
+                <span class="transport-card__time">⏱ 1 h 30 min aproximadamente</span>
+              </div>
+            </div>
+            <div class="transport-card">
+              <span class="transport-card__icon">✈️</span>
+              <div>
+                <div class="transport-card__title">Desde Buenos Aires (en avión)</div>
+                <p class="transport-card__text">Vuelo directo a Aeropuerto Ambrosio Taravella (COR) y luego traslado por tierra. Hay combis desde el aeropuerto.</p>
+                <span class="transport-card__time">⏱ 1 h de vuelo + 1 h en auto</span>
+              </div>
+            </div>
+            <div class="transport-card">
+              <span class="transport-card__icon">🛣️</span>
+              <div>
+                <div class="transport-card__title">Desde Buenos Aires en auto</div>
+                <p class="transport-card__text">Por la Ruta Nacional 9 hasta Córdoba y luego Ruta 38 hacia el norte. Ruta completamente pavimentada y peajeada.</p>
+                <span class="transport-card__time">⏱ 8–9 horas de viaje</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="location__map animate-on-scroll">
+          <div class="location__map-pin"></div>
+          <div class="location__map-label">📍 Villa Santa Cruz del Lago</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Accommodations ────────────────────────────────────── -->
+  <section class="stays section" id="alojamiento">
+    <div class="container">
+      <div class="section-header section-header--center animate-on-scroll">
+        <span class="badge section-label">Alojamiento</span>
+        <h2 class="section-title">Quedate una noche más</h2>
+        <p class="section-subtitle">
+          Desde cabañas con vista al lago hasta camping bajo las estrellas —
+          encontrás la opción ideal para cada presupuesto y estilo de viaje.
+        </p>
+      </div>
+
+      <div class="stays__grid">
+        <div class="stay-card animate-on-scroll">
+          <div class="stay-card__thumb stay-card__thumb--cabin">🏡</div>
+          <div class="stay-card__body">
+            <div class="stay-card__name">Cabañas y Apart</div>
+            <div class="stay-card__price">Desde $60.000/noche</div>
+            <p class="stay-card__text">
+              Complejos de cabañas equipadas con cocina, parrilla y acceso al lago.
+              Muchas ofrecen vista panorámica al agua y las sierras. Ideal para familias
+              y grupos de amigos.
+            </p>
+          </div>
+        </div>
+
+        <div class="stay-card animate-on-scroll">
+          <div class="stay-card__thumb stay-card__thumb--hostel">🏨</div>
+          <div class="stay-card__body">
+            <div class="stay-card__name">Hostels y B&amp;B</div>
+            <div class="stay-card__price">Desde $15.000/noche</div>
+            <p class="stay-card__text">
+              Hospedajes boutique con desayuno incluido, ambiente relajado y la
+              posibilidad de conocer otros viajeros. Opción perfecta para mochileros
+              y viajeros solitarios.
+            </p>
+          </div>
+        </div>
+
+        <div class="stay-card animate-on-scroll">
+          <div class="stay-card__thumb stay-card__thumb--camping">⛺</div>
+          <div class="stay-card__body">
+            <div class="stay-card__name">Campings</div>
+            <div class="stay-card__price">Desde $4.000/noche</div>
+            <p class="stay-card__text">
+              Campings con acceso a la playa del lago, baños, duchas y zonas de
+              asado. Algunos ofrecen alquiler de carpas y equipamiento para que
+              no tengas que llevar nada.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Tips ──────────────────────────────────────────────── -->
+  <section class="tips section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="badge section-label">Consejos locales</span>
+        <h2 class="section-title">Tips de quienes conocen el lugar</h2>
+        <p class="section-subtitle">
+          Pequeños detalles que hacen la diferencia entre un viaje lindo y uno que nunca olvidás.
+        </p>
+      </div>
+
+      <div class="tips__grid">
+        <div class="tip-card animate-on-scroll">
+          <div class="tip-card__num">01</div>
+          <div class="tip-card__content">
+            <strong>Llegá en semana si podés</strong>
+            <p>Los fines de semana en verano la villa se llena. Los días de semana tenés las costas casi para vos solo y los servicios son más tranquilos.</p>
+          </div>
+        </div>
+        <div class="tip-card animate-on-scroll">
+          <div class="tip-card__num">02</div>
+          <div class="tip-card__content">
+            <strong>El sunset desde el costanero</strong>
+            <p>El mejor punto para ver el atardecer es el costanero frente al lago. Llevá algo para sentarte, llegá 30 minutos antes y preparate para algo especial.</p>
+          </div>
+        </div>
+        <div class="tip-card animate-on-scroll">
+          <div class="tip-card__num">03</div>
+          <div class="tip-card__content">
+            <strong>Probá la gastronomía local</strong>
+            <p>Evitá los lugares con menú genérico. Buscá los puestos del mercado artesanal y los restaurantes que ofrecen productos de la región: no te vas a arrepentir.</p>
+          </div>
+        </div>
+        <div class="tip-card animate-on-scroll">
+          <div class="tip-card__num">04</div>
+          <div class="tip-card__content">
+            <strong>Llevá efectivo y repelente</strong>
+            <p>Algunos negocios no aceptan tarjeta. Los mosquitos son presencia en verano cerca del agua — especialmente al atardecer. Un repelente te salva la noche.</p>
+          </div>
+        </div>
+        <div class="tip-card animate-on-scroll">
+          <div class="tip-card__num">05</div>
+          <div class="tip-card__content">
+            <strong>Reservá con anticipación en temporada alta</strong>
+            <p>Enero y febrero son épocas con altísima ocupación. Reservá alojamiento con al menos 30 días de anticipación para tener buenas opciones disponibles.</p>
+          </div>
+        </div>
+        <div class="tip-card animate-on-scroll">
+          <div class="tip-card__num">06</div>
+          <div class="tip-card__content">
+            <strong>Respetá el entorno natural</strong>
+            <p>El lago y la sierra son el corazón del destino. No dejes residuos en la costa, usá protector solar no tóxico en el agua y seguí los senderos señalizados.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ───────────────────────────────────────────────── -->
+  <section class="cta-section section" id="contacto">
+    <div class="container">
+      <div class="cta-box animate-on-scroll">
+        <div class="cta-box__content">
+          <h2 class="cta-box__title">¿Listo para conocer<br/>Villa Santa Cruz del Lago?</h2>
+          <p class="cta-box__sub">
+            Escribinos y te ayudamos a planificar tu visita: alojamiento, actividades
+            y todo lo que necesitás saber para aprovechar al máximo tu estadía.
+          </p>
+          <div class="cta-box__actions">
+            <a href="mailto:turismo@villasantacruzlago.gob.ar" class="btn btn--white">
+              ✉ Contactar Turismo
+            </a>
+            <a href="https://wa.me/5493541000000" class="btn btn--outline-white" target="_blank" rel="noopener">
+              💬 WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="footer__brand-logo">
+            <div class="footer__brand-logo-icon">⛵</div>
+            <span>Villa Santa Cruz del Lago</span>
+          </div>
+          <p>Un destino serrano único sobre las costas del lago San Roque, en el Valle de Punilla, Córdoba, Argentina.</p>
+          <div class="footer__social">
+            <a href="#" title="Instagram" aria-label="Instagram">📷</a>
+            <a href="#" title="Facebook" aria-label="Facebook">👥</a>
+            <a href="#" title="YouTube" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer__col-title">Destino</div>
+          <ul class="footer__links">
+            <li><a href="#sobre">El pueblo</a></li>
+            <li><a href="#actividades">Actividades</a></li>
+            <li><a href="#temporada">¿Cuándo ir?</a></li>
+            <li><a href="#alojamiento">Alojamiento</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer__col-title">Información</div>
+          <ul class="footer__links">
+            <li><a href="#comollegar">Cómo llegar</a></li>
+            <li><a href="#">Mapa interactivo</a></li>
+            <li><a href="#">Calendario de eventos</a></li>
+            <li><a href="#">Servicios de emergencia</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer__col-title">Contacto</div>
+          <ul class="footer__links">
+            <li><a href="mailto:turismo@villasantacruzlago.gob.ar">Oficina de Turismo</a></li>
+            <li><a href="tel:+5493541000000">+54 9 3541 00-0000</a></li>
+            <li style="margin-top:8px; color: rgba(255,255,255,.45); font-size:.82rem; line-height:1.6;">
+              Av. Costanera s/n<br/>Villa Santa Cruz del Lago<br/>Córdoba, Argentina
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2025 Municipalidad de Villa Santa Cruz del Lago. Todos los derechos reservados.</span>
+        <div style="display:flex;gap:20px;">
+          <a href="#">Política de privacidad</a>
+          <a href="#">Términos de uso</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── JavaScript ────────────────────────────────────────── -->
+  <script>
+    // Navbar scroll behavior
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+    mobileClose.addEventListener('click', closeMobile);
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', closeMobile);
+    });
+
+    function closeMobile() {
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger children within same parent
+          const siblings = entry.target.parentElement.querySelectorAll('.animate-on-scroll');
+          siblings.forEach((el, idx) => {
+            if (el === entry.target) {
+              setTimeout(() => el.classList.add('visible'), idx * 80);
+            }
+          });
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = 80;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Counter animation for stats
+    function animateCounter(el, target, suffix = '') {
+      const duration = 1800;
+      const start = performance.now();
+      const format = (n) => n.toLocaleString('es-AR');
+
+      const step = (timestamp) => {
+        const elapsed = timestamp - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // ease-out-cubic
+        const current = Math.round(eased * target);
+        el.textContent = format(current) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const nums = document.querySelectorAll('.stats__number');
+          const targets = [1600, 700, 60, 12];
+          const suffixes = ['+', '+', ' km', ''];
+          nums.forEach((el, i) => animateCounter(el, targets[i], suffixes[i]));
+          statsObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.5 });
+
+    const statsSection = document.querySelector('.stats');
+    if (statsSection) statsObserver.observe(statsSection);
+  </script>
+</body>
+</html>
